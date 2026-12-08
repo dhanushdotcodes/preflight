@@ -1,0 +1,16 @@
+{
+  "name": "preflight-dev",
+  "owner": {
+    "name": "dhanushd-27"
+  },
+  "plugins": [
+    {
+      "name": "preflight",
+      "source": "./",
+      "description": "A Claude Code plugin template: commands, agents, skills, and hooks."
+    }
+  ],
+  "metadata": {
+    "description": "Local marketplace for developing and testing the preflight plugin."
+  }
+}

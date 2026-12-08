@@ -1,0 +1,10 @@
+{
+  "name": "preflight",
+  "version": "0.1.0",
+  "description": "A Claude Code plugin template: commands, agents, skills, and hooks.",
+  "author": {
+    "name": "dhanushd-27"
+  },
+  "license": "MIT",
+  "keywords": ["template", "claude-code", "plugin"]
+}
