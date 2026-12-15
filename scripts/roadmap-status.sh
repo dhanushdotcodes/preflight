@@ -41,13 +41,19 @@ for f in "${roadmaps[@]}"; do
   [[ -z "$summary" ]] && continue
   title="$(sed -n 's/^title:[[:space:]]*//p' "$f" | head -n1)"
   [[ -z "$title" ]] && title="$(basename "$(dirname "$f")")"
-  lines+=("Preflight: ${title}: ${summary}")
+  slug="$(basename "$(dirname "$f")")"
+  rel="docs/preflight/${slug}/ROADMAP.md"
+  if [[ "$summary" == *", complete" ]]; then
+    lines+=("Preflight: ${title}: ${summary} (${rel})")
+  else
+    lines+=("Preflight: ${title}: ${summary}" "  roadmap: ${rel}" "  paste:   /preflight:next ${slug}")
+  fi
 done
 [[ ${#lines[@]} -eq 0 ]] && exit 0
 
 msg="$(printf '%s\n' "${lines[@]}")"
 msg="${msg%$'\n'}"
-hint="Each roadmap section is built in its own session with /preflight:next. If the user starts unrelated work, remind them of the roadmap once."
+hint="Each roadmap section is built in its own session with /preflight:next. If the user starts unrelated work, remind them of the roadmap once. Pass the problem slug to /preflight:next so no file names need to be copied."
 
 json_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/\t/\\t/g' | awk 'BEGIN{ORS=""} NR>1{print "\\n"} {print}'; }
 

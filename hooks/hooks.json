@@ -1,5 +1,5 @@
 {
-  "description": "Preflight: show roadmap status at session start.",
+  "description": "Preflight: roadmap status at session start; file path + paste-ready command whenever a preflight doc is saved.",
   "hooks": {
     "SessionStart": [
       {
@@ -8,6 +8,18 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/roadmap-status.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/announce-doc.sh\"",
             "timeout": 10
           }
         ]

@@ -30,9 +30,32 @@ Claude writes code faster than you can understand it. That leads to 50-task plan
 | `quiz` | Step 4, or any time | You answer free-text questions. Plan mode is a pass/fail gate before code. Topic mode quizzes you on any part of the repo |
 | `debrief` | Step 6 | Changed-files map, 3 things to read, one "you predict" question, an optional hands-on task. Replaces code review |
 | `compound` | Step 7 | Saves non-obvious learnings to `docs/solutions/` |
+| `runbook` | Any time | Turns the commands Claude ran this session (setup, curl requests, debugging) into a step-by-step Markdown doc you can run yourself; asks for the name and path, and replaces secrets with placeholders |
 | `tests` | Plan, debrief, or any time | A test ledger (`tests/LEDGER.md`): agree on behaviours before tests are written; audit an existing suite one area at a time |
 
-The **SessionStart hook** shows the status of each roadmap when you open a session, for example `Preflight: ADO sync: 2/6 done, next: 3. Retry handling`.
+## Moving between sessions
+
+You never copy file names by hand. Every session ends with a block listing the files it wrote (brainstorm, roadmap, spec, plan, debrief) and a command to paste into the next session:
+
+```
+/preflight:next ado-sync        # next ready section of that problem
+/preflight:next ado-sync 3      # a specific section (resume or redo)
+/preflight:breakdown ado-sync   # resume an unfinished brainstorm
+```
+
+A **PostToolUse hook** also prints the path the moment any preflight doc is saved, once per file per session:
+
+```
+Preflight saved Plan: docs/preflight/ado-sync/sections/02-retry-handling/plan.md  |  new session: /preflight:next ado-sync 2
+```
+
+`/preflight:next` also accepts a path to a roadmap, spec or plan. When you open a session, the **SessionStart hook** prints the same thing for every unfinished roadmap:
+
+```
+Preflight: ADO sync: 2/6 done, next: 3. Retry handling
+  roadmap: docs/preflight/ado-sync/ROADMAP.md
+  paste:   /preflight:next ado-sync
+```
 
 ## Files it writes in your repo
 
@@ -43,6 +66,7 @@ docs/preflight/<problem>/
   sections/NN-<slug>/spec.md, plan.md, debrief.md
 docs/solutions/<category>/<slug>.md
 tests/LEDGER.md
+docs/runbooks/<name>.md      (or wherever you choose)
 ```
 
 ## Install
@@ -64,5 +88,5 @@ Or through the bundled local marketplace:
 .claude-plugin/plugin.json, marketplace.json
 skills/<name>/SKILL.md
 hooks/hooks.json
-scripts/roadmap-status.sh
+scripts/roadmap-status.sh, announce-doc.sh
 ```

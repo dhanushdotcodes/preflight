@@ -48,4 +48,6 @@ Rules for tasks:
 - No task exists only for something on the spec's Out of scope list.
 - More than 7 tasks → stop and split the section instead.
 
-Show the plan in short form (task titles and files) and move on to `preflight:gaps`. Approval happens after gaps and quiz.
+Show the plan in short form (task titles and files), print its full path on its own line (`Plan: docs/preflight/<problem>/sections/NN-<slug>/plan.md`), and move on to `preflight:gaps`. Approval happens after gaps and quiz.
+
+If this skill was run on its own (not from `/preflight:next`), finish with the paste-ready command to continue in a new session: `/preflight:next <problem> <NN>`.

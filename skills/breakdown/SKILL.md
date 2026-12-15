@@ -1,6 +1,7 @@
 ---
 name: breakdown
 description: Brainstorm a big problem with the user until it is understood, then break it into small sections (feature, fix, refactor, spike, chore) and write a ROADMAP.md. Use at the start of any problem too big for one session, or when the user says "breakdown", "new problem", "let's plan this out", or "where do I start".
+argument-hint: "[problem description | problem-slug to resume]"
 ---
 
 # Breakdown
@@ -17,6 +18,7 @@ This skill writes **no code, no specs and no plans**. Its only outputs are `BRAI
 
 ## Phase 1: Brainstorm
 
+0. If the argument is an existing `<problem-slug>` (or a path into `docs/preflight/<problem-slug>/`), resume: read its `BRAINSTORM.md`, summarise it in 3–5 lines, and continue from the first empty section.
 1. Ask for the problem in the user's own words if they didn't give it.
 2. Search `docs/solutions/` and `docs/preflight/` for related earlier work, and read the parts of the repo the problem touches. Tell the user in 3–6 lines what you found, so you both start from the same picture.
 3. Have a conversation, one question at a time, following up on each answer. Cover:
@@ -102,9 +104,21 @@ Background: [BRAINSTORM.md](BRAINSTORM.md)
 ```
 
 ## Finish
-Say exactly:
+End with this block, filled in, as the very last thing in your message:
 
-> Roadmap ready: **N sections** in `docs/preflight/<problem-slug>/ROADMAP.md`.
-> Start a **new session** and run `/preflight:next`.
+````
+Roadmap ready: N sections
+
+Files
+  Brainstorm: docs/preflight/<problem-slug>/BRAINSTORM.md
+  Roadmap:    docs/preflight/<problem-slug>/ROADMAP.md
+
+Next session, paste this:
+```
+/preflight:next <problem-slug>
+```
+````
+
+If the user types `stop` before the roadmap is written, end with the same block, listing `BRAINSTORM.md` and giving `/preflight:breakdown <problem-slug>` as the command to paste, so the brainstorm can be resumed.
 
 Then stop. Do not start the first section in this session, even if the user asks. Explain that each section gets a fresh session so its context stays clean.

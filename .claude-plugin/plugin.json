@@ -1,6 +1,6 @@
 {
   "name": "preflight",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "Keeps you in the hot seat: break big problems into small sections, then build one section per session (spec, plan, gaps, quiz, execute, debrief, compound) so you understand every change Claude makes.",
   "author": {
     "name": "dhanushd-27"

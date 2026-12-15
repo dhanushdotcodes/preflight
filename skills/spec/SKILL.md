@@ -44,3 +44,5 @@ status: approved
 For a **spike**, replace Behaviour/Acceptance criteria with **Questions to answer** and **Findings go to**: the spike ends in a findings doc, not finished code.
 
 Show the spec and ask the user to type **approved**. Any other reply means edit it and show it again.
+
+After it's approved, print its full path on its own line: `Spec: docs/preflight/<problem>/sections/NN-<slug>/spec.md`. If this skill was run on its own (not from `/preflight:next`), finish with the paste-ready command to continue in a new session: `/preflight:next <problem> <NN>`.
