@@ -1,10 +1,16 @@
 {
   "name": "preflight",
-  "version": "0.1.0",
-  "description": "A Claude Code plugin template: commands, agents, skills, and hooks.",
+  "version": "0.2.0",
+  "description": "Keeps you in the hot seat: break big problems into small sections, then build one section per session (spec, plan, gaps, quiz, execute, debrief, compound) so you understand every change Claude makes.",
   "author": {
     "name": "dhanushd-27"
   },
   "license": "MIT",
-  "keywords": ["template", "claude-code", "plugin"]
+  "keywords": [
+    "workflow",
+    "spec-driven",
+    "planning",
+    "quiz",
+    "compound-engineering"
+  ]
 }

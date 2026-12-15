@@ -7,7 +7,7 @@
     {
       "name": "preflight",
       "source": "./",
-      "description": "A Claude Code plugin template: commands, agents, skills, and hooks."
+      "description": "Keeps you in the hot seat: break big problems into small sections, then build one section per session (spec, plan, gaps, quiz, execute, debrief, compound) so you understand every change Claude makes."
     }
   ],
   "metadata": {

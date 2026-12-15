@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This repo is a **Claude Code plugin template** named `preflight`. It contains no
+This repo is the **`preflight` Claude Code plugin** (see README for the workflow). It contains no
 application code; everything here is plugin configuration and Markdown prompts.
 
 ## Structure

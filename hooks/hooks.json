@@ -1,13 +1,13 @@
 {
-  "description": "Example hooks for the preflight plugin.",
+  "description": "Preflight: show roadmap status at session start.",
   "hooks": {
-    "PostToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Write|Edit",
+        "matcher": "startup|resume|clear",
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/post-edit.sh\"",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/roadmap-status.sh\"",
             "timeout": 10
           }
         ]
